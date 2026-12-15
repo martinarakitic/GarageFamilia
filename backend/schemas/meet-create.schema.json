@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grgxfam.local/schemas/meet-create.schema.json",
+  "title": "Zahtjev za stvaranje car meeta",
+  "description": "JSON tijelo za POST /admin/meets. Datumi su lokalno vrijeme Europe/Zagreb bez vremenskog pomaka.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "naziv", "opis", "mjesto", "adresa", "drzava_id", "latitude",
+    "longitude", "pocetak", "kraj", "max_vozila", "status"
+  ],
+  "properties": {
+    "naziv": { "type": "string", "minLength": 3, "maxLength": 150 },
+    "opis": { "type": "string", "minLength": 1, "maxLength": 10000 },
+    "mjesto": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "adresa": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "drzava_id": { "type": "integer", "minimum": 1 },
+    "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+    "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+    "pocetak": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?$",
+      "description": "Lokalni ISO datum i vrijeme bez Z ili UTC pomaka."
+    },
+    "kraj": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?$",
+      "description": "Mora biti nakon početka meeta; lokalno vrijeme bez pomaka."
+    },
+    "max_vozila": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "status": {
+      "type": "string",
+      "enum": ["nacrt", "objavljen", "arhiviran", "otkazan", "zavrsen"]
+    }
+  }
+}

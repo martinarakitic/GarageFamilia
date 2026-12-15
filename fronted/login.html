@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Martina Rakitić">
+    <meta name="keywords" content="GRGxFAM">
+    <meta name="description" content="Aplikacija za car meetove na Balkanu">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prijava | GRGxFAN</title>
+    <link rel="stylesheet" href="css.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="login-registration-container">
+        <section class="welcome-section">
+            <div class="welcome-logo">
+              <a href="index.html"><img src="../img/GRGxFML_logo_light.png" alt="GRGxFAM"></a>  
+            </div>
+            <div class="welcome-content">
+                <h1 class="welcome-label">WELCOME BACK TO FAMILIA</h1>
+                <p class="welcome-description"> Mjesto za ljude koji dijele istu strast.</p>
+            </div>
+            <div class="welcome-footer">
+                <p>Built on passion. Driven by Familia.</p>
+                <p>© 2026 GRGxFAM</p>
+            </div>
+        </section>
+
+        <section class="login-section">
+            <div class="login-content">
+                <div class="login-heading">
+                    <h2>Dobro došli natrag</h2>
+                    <p>Prijavite se za nastavak pristupa svom računu.</p>
+                </div>
+                <div id="login-message"></div>
+                <form id="login-form">
+                    <div class="login-input">
+                        <label for="email_username">Email ili korisničko ime</label>
+                        <input type="text" name="email_username" id="email_username" placeholder="Unesite email ili korisničko ime" required>
+                    </div>
+                    <div class="login-input">
+                        <label for="password">Lozinka</label>
+                        <input type="password" name="password" id="password" placeholder="Unesite svoju lozinku" required>
+                    </div>
+                    <button type="submit" class="sign-in-button">LOG IN</button>
+                </form>
+                <div class="register-link">
+                    <p>Nemate korisnički račun? <a href="registration.html">Registriraj se.</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="js/login.js"></script>
+</body>
+</html>

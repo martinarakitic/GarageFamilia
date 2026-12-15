@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+   <meta charset="UTF-8">
+    <meta name="author" content="Martina Rakitić">
+    <meta name="keywords" content="GRGxFAM">
+    <meta name="description" content="Aplikacija za car meetove na Balkanu">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novosti | GRGxFAM</title>
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-xl navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="../img/GRGxFML_logo_dark.png" alt="GRGxFAM" width="250">
+            </a>
+
+            <div class="navbar-mobile-menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Otvori navigaciju">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="meet.html">MEET</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="news.html">NOVOSTI</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="o_projektu.html">O GRGxFAM</a>
+                        </li>
+                        <li class="nav-item dropdown" data-roles="urednik,administrator" hidden>
+                            <a class="nav-link dropdown-toggle" href="#" id="managementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">UPRAVLJANJE</a>
+                            <ul class="dropdown-menu" aria-labelledby="managementDropdown">
+                                <li data-roles="administrator" hidden><a class="dropdown-item" href="admin/meet_admin.html">Meetovima</a></li>
+                                <li>
+                                    <a class="dropdown-item" href="admin/news.html">Novostima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="admin/users.html">Korisnicima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="admin/categories.html">Kategorijama</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" data-auth="user" hidden>
+                            <a class="nav-link" href="profile.html">MOJ PROFIL</a>
+                        </li>
+                    </ul>
+                    <a href="login.html" class="user-icon" aria-label="Prijava" title="Prijava" data-auth="guest" hidden>
+                        <i class="bi bi-person-fill"></i>
+                    </a>
+                    <button type="button" class="user-icon" aria-label="Odjava" title="Odjava" data-auth="user" id="logout-button" hidden>
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="news">
+        <section class="container py-5">
+            <div class="news-filters mb-4">
+                <div class="row align-items-end justify-content-end g-3">
+                    <div class="col-md-3">
+                        <label for="category-filter" class="form-label">Kategorija</label>
+                        <select id="category-filter" class="form-select">
+                            <option value="">Sve kategorije</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="news-search" class="form-label">Pretraživanje</label>
+                        <div class="input-group">
+                            <input type="search" id="news-search" class="form-control">
+                            <button class="btn btn-dark" type="button" id="news-search-button" aria-label="Pretraži"><i class="bi bi-search"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <p id="news-last-updated" class="small text-secondary text-end mb-2" hidden></p>
+            <div id="news-loading" class="text-center py-5"><p>Učitavanje novosti...</p></div>
+            <div id="news-error" class="alert alert-danger d-none"></div>
+            <div id="news-empty" class="text-center py-5 d-none">
+                <h3>Trenutačno nema objavljenih novosti.</h3>
+            </div>
+            <div id="news-container"
+                class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            </div>
+            <nav class="d-flex justify-content-end align-items-center mt-3" aria-label="Stranice novosti">
+                <div id="news-pagination" class="d-flex justify-content-center align-items-center gap-1"></div>
+            </nav>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    <img src="../img/GRGxFML_logo_light.png" alt="GRGxFAM">
+                    <p>Driven by passion.<br>Connected by cars.</p>
+                </div>
+
+                <div class="footer-navigation">
+                    <div class="footer-column">
+                        <span class="footer-label">ISTRAŽI</span>
+                        <a href="#meet">Meet</a>
+                        <a href="#locations">Lokacije</a>
+                        <a href="news.html">Novosti</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">INFORMACIJE</span>
+                        <a href="o_projektu.html">O projektu</a>
+                        <a href="#">Kontakt</a>
+                        <a href="#">Privatnost</a>
+                        <a href="#">Uvjeti korištenja</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">ZAPRATI NAS</span>
+                        <a href="#">Instagram ↗</a>
+                        <a href="#">Facebook ↗</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 GRGxFAM</span>
+                <span>Built on passion. Driven by Familia.</span>
+                <a href="#">NATRAG NA VRH ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/news.js"></script>
+</body>
+</html>

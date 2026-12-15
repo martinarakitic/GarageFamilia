@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Martina Rakitić">
+    <meta name="keywords" content="GRGxFAM">
+    <meta name="description" content="Aplikacija za car meetove na Balkanu">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registracija | GRGxFAM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+     <main class="login-registration-container">
+        <section class="welcome-section">
+            <div class="welcome-logo">
+              <a href="index.html"><img src="../img/GRGxFML_logo_light.png" alt="GRGxFAM"></a>  
+            </div>
+            <div class="welcome-content">
+                <h1 class="registration-welcome-label">WELCOME TO <br> GARAGE FAMILIA</h1>
+                <p class="welcome-description"> Find your people. <br> Become part of Familia.</p>
+            </div>
+            <div class="welcome-footer">
+                <p>Built on passion. Driven by Familia.</p>
+                <p>© 2026 GRGxFAM</p>
+            </div>
+        </section>
+
+        <section class="registration-section">
+            <div class="registration-content">
+                <div class="registration-heading">
+                    <h2>Kreiraj račun</h2>
+                </div>
+                <form id="registration-form">
+                    <div id="registration-message"></div>
+                    <div class="registration-name">
+                        <div class="registration-input">
+                            <label for="firstName">Ime</label>
+                            <input type="text" name="firstName" id="firstName" placeholder="Vaše ime" required>
+                        </div>
+                        <div class="registration-input">
+                            <label for="lastName">Prezime</label>
+                            <input type="text" name="lastName" id="lastName" placeholder="Vaše prezime" required>
+                        </div>
+                    </div>
+                    <div class="registration-input">
+                        <label for="username">Korisničko ime</label>
+                        <input type="text" name="username" id="username" placeholder="korisničko_ime" required>
+                    </div>
+                    <div class="registration-input">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="registration-input">
+                        <label for="password">Lozinka</label>
+                        <input type="password" name="password" id="password" placeholder="Unesite svoju lozinku" required>
+                    </div>
+                    <div class="registration-input">
+                        <label for="confirmpassword">Potvrdite lozinku</label>
+                        <input type="password" name="confirmpassword" id="confirmpassword" placeholder="Ponovno unesite lozinku" required>
+                    </div>
+                    <div class="registration-input">
+                        <label for="country">Država</label>
+                        <select name="country" id="country" required>
+                            <option value="" selected disabled>Odaberite državu</option>
+                        </select>
+                    </div>
+                    <div class="registration-terms">
+                        <label>
+                            <input type="checkbox" name="terms" required>
+                            <span> Prihvaćam <a href="#">Uvjete i odredbe</a></span>
+                        </label>
+                    </div> 
+                    <button type="submit" class="register-button">
+                        Kreiraj račun
+                    </button>
+                </form>
+                <div class="registration-link">
+                    <p>Već imate korisnički račun? <a href="login.html">Prijavi se.</a></p>
+                </div>
+            </div>
+        </section>
+    </main> 
+    <script src="js/registration.js"></script>
+</body>
+</html>

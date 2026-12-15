@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="GRGxFAM">
+    <meta name="author" content="Martina Rakitić">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplikacija za car meetove na Balkanu">
+    <title>O GRGxFAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="../img/favicon.ico">
+    <link rel="stylesheet" href="css.css">
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-xl navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="../img/GRGxFML_logo_dark.png" alt="GRGxFAM" width="250">
+            </a>
+
+            <div class="navbar-mobile-menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Otvori navigaciju">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="meet.html">MEET</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="news.html">NOVOSTI</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="o_projektu.html">O GRGxFAM</a>
+                        </li>
+                        <li class="nav-item dropdown" data-roles="urednik,administrator" hidden>
+                            <a class="nav-link dropdown-toggle" href="#" id="managementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">UPRAVLJANJE</a>
+                            <ul class="dropdown-menu" aria-labelledby="managementDropdown">
+                                <li data-roles="administrator" hidden><a class="dropdown-item" href="admin/meet_admin.html">Meetovima</a></li>
+                                <li>
+                                    <a class="dropdown-item" href="admin/news.html">Novostima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="admin/users.html">Korisnicima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="admin/categories.html">Kategorijama</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" data-auth="user" hidden>
+                            <a class="nav-link" href="profile.html">MOJ PROFIL</a>
+                        </li>
+                    </ul>
+                    <a href="login.html" class="user-icon" aria-label="Prijava" title="Prijava" data-auth="guest" hidden>
+                        <i class="bi bi-person-fill"></i>
+                    </a>
+                    <button type="button" class="user-icon" aria-label="Odjava" title="Odjava" data-auth="user" id="logout-button" hidden>
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="about-page">
+        <!-- Uvod -->
+        <section class="about-hero">
+            <div class="container">
+                <h1>Driven by passion.<br>Connected by cars.</h1>
+                <p>GRGxFAM je digitalna platforma namijenjena ljubiteljima automobila i automobilske kulture, s ciljem povezivanja zajednice i objedinjavanja informacija o automobilskim susretima.</p>
+            </div>
+        </section>
+        <!-- Ideja projekta -->
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div>
+                        <h2>Više od automobilskih susreta.</h2>
+                    </div>
+                    <div class="about-description">
+                        <p>Automobilska zajednica temelji se na zajedničkoj strasti, interesima i ljudima koji ih dijele. GRGxFAM nastao je kao mjesto na kojem se te poveznice mogu ostvariti i digitalno.</p>
+                        <p>Platforma omogućuje jednostavnije pronalaženje automobilskih susreta, praćenje novosti i pristup informacijama na jednom mjestu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Funkcionalnosti -->
+        <section class="about-section about-features">
+            <div class="container">
+                <h2>Što GRGxFAM omogućuje?</h2>
+                <div class="row g-4 mt-3">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="about-feature">
+                            <i class="bi bi-calendar-event"></i>
+                            <h3>Automobilski susreti</h3>
+                            <p>Pregled dostupnih susreta i informacija o njihovom održavanju.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="about-feature">
+                            <i class="bi bi-geo-alt"></i>
+                            <h3>Interaktivna karta</h3>
+                            <p>Geografski prikaz lokacija automobilskih susreta.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="about-feature">
+                            <i class="bi bi-newspaper"></i>
+                            <h3>Novosti</h3>
+                            <p>Objavljivanje i praćenje sadržaja iz automobilskog svijeta.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="about-feature">
+                            <i class="bi bi-people"></i>
+                            <h3>Korisnički računi</h3>
+                            <p>Registracija, prijava i upravljanje korisničkim profilom.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Tehnologije -->
+        <section class="about-section about-technologies">
+            <div class="container">
+                <h2>Tehnologija</h2>
+                <p class="about-tech-intro">GRGxFAM razvijen je korištenjem web tehnologija koje omogućuju povezivanje korisničkog sučelja, poslužiteljske logike i baze podataka.</p>
+                <div class="about-tech-list">
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>HTML5</h3>
+                            <span>Struktura</span>
+                        </div>
+                        <p>Koristi se za definiranje strukture i sadržaja korisničkog sučelja.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>CSS3</h3>
+                            <span>Dizajn</span>
+                        </div>
+                        <p>Zadužen je za vizualni izgled, raspored elemenata i prilagodbu različitim veličinama zaslona.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>JavaScript</h3>
+                            <span>Interaktivnost</span>
+                        </div>
+                        <p>Omogućuje interakciju korisnika sa sučeljem i komunikaciju s backend API-jem.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>Python</h3>
+                            <span>Backend</span>
+                        </div>
+                        <p>Koristi se za implementaciju poslužiteljske logike i obradu zahtjeva.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>FastAPI</h3>
+                            <span>API</span>
+                        </div>
+                        <p>Python framework koji omogućuje izradu REST API-ja i povezivanje frontend i backend dijela aplikacije.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>MySQL</h3>
+                            <span>Baza podataka</span>
+                        </div>
+                        <p>Sustav za upravljanje relacijskom bazom podataka u kojoj se pohranjuju podaci platforme.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>Bootstrap</h3>
+                            <span>Korisničko sučelje</span>
+                        </div>
+                        <p>Koristi se za izradu responzivnog rasporeda elemenata i pojedinih komponenti sučelja.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>Leaflet</h3>
+                            <span>Interaktivne karte</span>
+                        </div>
+                        <p>JavaScript biblioteka za prikaz i upravljanje interaktivnim kartama.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>OpenStreetMap</h3>
+                            <span>Kartografski podaci</span>
+                        </div>
+                        <p>Koristi se kao izvor kartografskih podataka za prikaz geografskih lokacija.</p>
+                    </div>
+                    <div class="about-tech-item">
+                        <div class="about-tech-name">
+                            <h3>Nominatim</h3>
+                            <span>Geokodiranje</span>
+                        </div>
+                        <p>Omogućuje pretraživanje geografskih lokacija i pretvaranje adresa u koordinate.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    <img src="../img/GRGxFML_logo_light.png" alt="GRGxFAM">
+                    <p>Driven by passion.<br>Connected by cars.</p>
+                </div>
+
+                <div class="footer-navigation">
+                    <div class="footer-column">
+                        <span class="footer-label">ISTRAŽI</span>
+                        <a href="#meet">Meet</a>
+                        <a href="#locations">Lokacije</a>
+                        <a href="news.html">Novosti</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">INFORMACIJE</span>
+                        <a href="o_projektu.html">O projektu</a>
+                        <a href="#">Kontakt</a>
+                        <a href="#">Privatnost</a>
+                        <a href="#">Uvjeti korištenja</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">ZAPRATI NAS</span>
+                        <a href="#">Instagram ↗</a>
+                        <a href="#">Facebook ↗</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 GRGxFAM</span>
+                <span>Built on passion. Driven by Familia.</span>
+                <a href="#">NATRAG NA VRH ↑</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

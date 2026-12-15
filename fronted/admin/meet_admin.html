@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Martina Rakitić">
+    <meta name="keywords" content="GRGxFAM">
+    <meta name="description" content="Aplikacija za car meetove na Balkanu">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upravljanje meetovima | GRGxFAM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css.css">
+    <link rel="stylesheet" href="../admin.css">
+    
+</head>
+
+
+<body data-page-roles="administrator">
+    <nav class="navbar navbar-expand-xl navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../../img/GRGxFML_logo_dark.png" alt="GRGxFAM" width="250">
+            </a>
+
+            <div class="navbar-mobile-menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Otvori navigaciju">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../meet.html">MEET</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../news.html">NOVOSTI</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../o_projektu.html">O GRGxFAM</a>
+                        </li>
+                        <li class="nav-item dropdown" data-roles="urednik,administrator" hidden>
+                            <a class="nav-link dropdown-toggle" href="#" id="managementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">UPRAVLJANJE</a>
+                            <ul class="dropdown-menu" aria-labelledby="managementDropdown">
+                                <li data-roles="administrator" hidden><a class="dropdown-item" href="meet_admin.html">Meetovima</a></li>
+                                <li>
+                                    <a class="dropdown-item" href="news.html">Novostima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="users.html">Korisnicima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="categories.html">Kategorijama</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" data-auth="user" hidden>
+                            <a class="nav-link" href="../profile.html">MOJ PROFIL</a>
+                        </li>
+                    </ul>
+                    <a href="../login.html" class="user-icon" aria-label="Prijava" title="Prijava" data-auth="guest" hidden>
+                        <i class="bi bi-person-fill"></i>
+                    </a>
+                    <button type="button" class="user-icon" aria-label="Odjava" title="Odjava" data-auth="user" id="logout-button" hidden>
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+        <div class="admin-header">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="meet_editor.html" class="btn btn-burgundy">
+                    <i class="bi bi-plus-lg me-2"></i> Novi meet
+                </a>
+            </div>
+        </div>
+
+        <section class="admin-panel">
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <label for="search-meet" class="filter-label">Pretraživanje</label>
+                    <input type="text" id="search-meet" class="form-control" placeholder="Pretražite prema nazivu, opisu ili lokaciji...">
+                </div>
+                <div class="col-lg-3">
+                    <label for="filter-city" class="filter-label">Grad</label>
+                    <select id="filter-city" class="form-select">
+                        <option value="">Svi gradovi</option>
+                    </select>
+                </div>
+                <div class="col-lg-3">
+                    <label for="filter-status" class="filter-label">
+                        Status
+                    </label>
+                    <select id="filter-status" class="form-select">
+                        <option value="">Svi statusi</option>
+                        <option value="nacrt">Nacrt</option>
+                        <option value="objavljen">Objavljen</option>
+                        <option value="arhiviran">Arhiviran</option>
+                        <option value="otkazan">Otkazan</option>
+                        <option value="zavrsen">Završen</option>
+                    </select>
+                </div>
+                <div class="col-lg-1 d-flex align-items-end">
+                    <button id="reset-filters" type="button" class="btn btn-outline-secondary w-100" title="Poništi filtere">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </button>
+                </div>
+            </div>
+
+        <!-- popis svih meetova -->
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Naziv meeta</th>
+                            <th>Lokacija</th>
+                            <th>Kreirao</th>
+                            <th>Status</th>
+                            <th>Zadnje uređivano</th>
+                            <th class="text-end">Akcije</th>
+                        </tr>
+                    </thead>
+                    <tbody id="meet-table-body">
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Učitavanje meetova...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+
+        <!-- broj rezultata & paginacija -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4">
+                <small id="meet-count" class="text-secondary"></small>
+                <div id="pagination-buttons" class="d-flex justify-content-center align-items-center"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL ZA PREGLED MEETA -->
+    <div class="modal fade" id="viewMeetModal" tabindex="-1" aria-labelledby="viewMeetModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="viewMeetModalLabel">Detalji meeta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+                </div>
+                <div class="modal-body py-4" id="meet-details-content"></div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Zatvori</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ZA POTVRDU BRISANJA MEETA -->
+    <div class="modal fade" id="deleteMeetModal" tabindex="-1" aria-labelledby="deleteMeetModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="deleteMeetModalLabel">Brisanje meeta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+                </div>
+                <div class="modal-body py-4">
+                    <p class="mb-2">Jeste li sigurni da želite obrisati ovaj meet?</p>
+                    <p class="fw-semibold mb-2" id="delete-meet-name"></p>
+                    <p class="text-secondary small mb-0">Ova radnja je trajna i ne može se poništiti.</p>
+                    <div id="delete-meet-message" class="alert alert-danger mt-3 mb-0 d-none" role="alert"></div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-secondary"data-bs-dismiss="modal">Odustani</button>
+                    <button type="button" class="btn btn-danger"id="confirm-delete-meet">
+                        <i class="bi bi-trash3 me-2"></i>Obriši meet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    <img src="../../img/GRGxFML_logo_light.png" alt="GRGxFAM">
+                    <p>Driven by passion.<br>Connected by cars.</p>
+                </div>
+
+                <div class="footer-navigation">
+                    <div class="footer-column">
+                        <span class="footer-label">ISTRAŽI</span>
+                        <a href="#meet">Meet</a>
+                        <a href="#locations">Lokacije</a>
+                        <a href="news.html">Novosti</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">INFORMACIJE</span>
+                        <a href="o_projektu.html">O projektu</a>
+                        <a href="#">Kontakt</a>
+                        <a href="#">Privatnost</a>
+                        <a href="#">Uvjeti korištenja</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">ZAPRATI NAS</span>
+                        <a href="#">Instagram ↗</a>
+                        <a href="#">Facebook ↗</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 GRGxFAM</span>
+                <span>Built on passion. Driven by Familia.</span>
+                <a href="#">NATRAG NA VRH ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin/meet_admin.js"></script>
+
+</body>
+</html>

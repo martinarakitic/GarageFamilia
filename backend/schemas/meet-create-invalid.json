@@ -1,0 +1,13 @@
+{
+  "naziv": "X",
+  "opis": "",
+  "mjesto": "Zagreb",
+  "adresa": "Avenija Dubrovnik 15",
+  "drzava_id": 0,
+  "latitude": 120,
+  "longitude": 15.9794,
+  "pocetak": "2027-05-15T10:00:00+02:00",
+  "kraj": "2027-05-15T09:00:00",
+  "max_vozila": 0,
+  "status": "u tijeku"
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Martina Rakitić">
+    <meta name="keywords" content="GRGxFAM">
+    <meta name="description" content="Aplikacija za car meetove na Balkanu">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRGxFAM</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="../img/favicon.ico">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body data-meet-page="home">
+    <nav class="navbar navbar-expand-xl navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="../img/GRGxFML_logo_dark.png" alt="GRGxFAM" width="250">
+            </a>
+
+            <div class="navbar-mobile-menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Otvori navigaciju">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="meet.html">MEET</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="news.html">NOVOSTI</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="o_projektu.html">O GRGxFAM</a>
+                        </li>
+                        <li class="nav-item dropdown" data-roles="urednik,administrator" hidden>
+                            <a class="nav-link dropdown-toggle" href="#" id="managementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">UPRAVLJANJE</a>
+                            <ul class="dropdown-menu" aria-labelledby="managementDropdown">
+                                <li data-roles="administrator" hidden><a class="dropdown-item" href="admin/meet_admin.html">Meetovima</a></li>
+                                <li>
+                                    <a class="dropdown-item" href="admin/news.html">Novostima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="admin/users.html">Korisnicima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="admin/categories.html">Kategorijama</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" data-auth="user" hidden>
+                            <a class="nav-link" href="profile.html">MOJ PROFIL</a>
+                        </li>
+                    </ul>
+                    <a href="login.html" class="user-icon" aria-label="Prijava" title="Prijava" data-auth="guest" hidden>
+                        <i class="bi bi-person-fill"></i>
+                    </a>
+                    <button type="button" class="user-icon" aria-label="Odjava" title="Odjava" data-auth="user" id="logout-button" hidden>
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container container">
+        
+        <section class="meet-hero" aria-label="Karta meetova">
+            <div id="meet-map" class="meet-map" role="region" aria-label="Karta meetova" tabindex="0"></div>
+        </section>
+        <section class="container meet-section" aria-labelledby="meet-list-title">
+            <div class="meet-heading"><h1 id="meet-list-title" class="h2">Uskoro se vidimo...</h1><a class="btn btn-outline-secondary" href="meet.html">Svi meetovi</a></div>
+            <p id="meet-map-error" class="alert alert-warning" role="status" hidden></p>
+            <p id="meet-loading" role="status" hidden></p>
+            <p id="meet-error" class="alert alert-danger" role="alert" hidden></p>
+            <p id="meet-feedback" class="alert alert-success" role="status" hidden></p>
+            <p id="meet-empty" role="status" hidden></p>
+            <div id="meet-list" class="meet-list"></div>
+        </section>
+        <section class="container meet-section" aria-labelledby="latest-news-title">
+            <div class="meet-heading">
+                <h2 id="latest-news-title" class="h2">Novosti iz zajednice</h2>
+                <a class="btn btn-outline-secondary" href="news.html">Sve novosti</a>
+            </div>
+            <p id="home-news-loading" role="status" hidden>Učitavanje novosti...</p>
+            <p id="home-news-error" class="alert alert-danger" role="alert" hidden></p>
+            <p id="home-news-empty" role="status" hidden>Trenutačno nema objavljenih novosti.</p>
+            <div id="home-news-container" class="home-news-list"></div>
+        </section>
+        <section class="about-section">
+            <div class="container">
+                <span class="section-label">O PLATFORMI</span>
+                <p>GRGxFAM okuplja automobilsku zajednicu Balkana kroz centralno mjesto za pronalazak automobilskih susreta, objavu i praćenje događanja te informiranje o novostima iz svijeta automobila. Platforma povezuje organizatore i posjetitelje, olakšava dostupnost informacija o meetovima i pruža pregled aktualnih događanja na regionalnoj automobilskoj sceni.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    <img src="../img/GRGxFML_logo_light.png" alt="GRGxFAM">
+                    <p>Driven by passion.<br>Connected by cars.</p>
+                </div>
+
+                <div class="footer-navigation">
+                    <div class="footer-column">
+                        <span class="footer-label">ISTRAŽI</span>
+                        <a href="#meet">Meet</a>
+                        <a href="#locations">Lokacije</a>
+                        <a href="news.html">Novosti</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">INFORMACIJE</span>
+                        <a href="o_projektu.html">O projektu</a>
+                        <a href="#">Kontakt</a>
+                        <a href="#">Privatnost</a>
+                        <a href="#">Uvjeti korištenja</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">ZAPRATI NAS</span>
+                        <a href="#">Instagram ↗</a>
+                        <a href="#">Facebook ↗</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 GRGxFAM</span>
+                <span>Built on passion. Driven by Familia.</span>
+                <a href="#">NATRAG NA VRH ↑</a>
+            </div>
+        </div>
+    </footer>
+        
+    <script src="js/meet.js"></script>
+    <script src="js/news_index.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

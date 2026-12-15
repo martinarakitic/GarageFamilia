@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Martina Rakitić">
+    <meta name="keywords" content="GRGxFAM">
+    <meta name="description" content="Aplikacija za car meetove na Balkanu">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upravljanje kategorijama | GRGxFAM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css.css">
+    <link rel="stylesheet" href="../admin.css">
+    
+</head>
+
+<body data-page-roles="administrator">
+    <nav class="navbar navbar-expand-xl navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../../img/GRGxFML_logo_dark.png" alt="GRGxFAM" width="250">
+            </a>
+
+            <div class="navbar-mobile-menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Otvori navigaciju">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../meet.html">MEET</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../news.html">NOVOSTI</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../o_projektu.html">O GRGxFAM</a>
+                        </li>
+                        <li class="nav-item dropdown" data-roles="urednik,administrator" hidden>
+                            <a class="nav-link dropdown-toggle" href="#" id="managementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">UPRAVLJANJE</a>
+                            <ul class="dropdown-menu" aria-labelledby="managementDropdown">
+                                <li data-roles="administrator" hidden><a class="dropdown-item" href="meet_admin.html">Meetovima</a></li>
+                                <li>
+                                    <a class="dropdown-item" href="news.html">Novostima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="users.html">Korisnicima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="categories.html">Kategorijama</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" data-auth="user" hidden>
+                            <a class="nav-link" href="../profile.html">MOJ PROFIL</a>
+                        </li>
+                    </ul>
+                    <a href="../login.html" class="user-icon" aria-label="Prijava" title="Prijava" data-auth="guest" hidden>
+                        <i class="bi bi-person-fill"></i>
+                    </a>
+                    <button type="button" class="user-icon" aria-label="Odjava" title="Odjava" data-auth="user" id="logout-button" hidden>
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+        <div class="admin-header">
+            <button type="button" class="btn btn-burgundy" id="add-category-button"><i class="bi bi-plus-lg me-2"></i> Nova kategorija</button>
+        </div>
+        <section class="admin-panel">
+            <div class="mb-3">
+                <label for="search-categories" class="form-label">Pretraživanje</label>
+                <input type="search" id="search-categories" class="form-control" maxlength="100" placeholder="Unesite ključnu riječ...">
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Naziv kategorije</th>
+                            <th class="text-end"><!--Akcije--></th>
+                        </tr>
+                    </thead>
+                    <tbody id="categories-table-body">
+                        <tr>
+                            <td colspan="2" class="empty-message">Učitavanje kategorija...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+                <small id="category-count" class="text-secondary"></small>
+                <div id="pagination-buttons" class="d-flex align-items-center"></div>
+            </div>
+        </section>
+    </main>
+
+    <!--DODAVANJE NOVE KATEGORIJE-->
+    <div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="category-modal-title">Nova kategorija</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+                </div>
+                <form id="category-form">
+                    <div class="modal-body">
+                        <input type="hidden" id="category-id">
+                        <div class="mb-3">
+                            <label for="category-name" class="form-label">Naziv kategorije</label>
+                            <input type="text" class="form-control" id="category-name" placeholder="Npr. Novosti iz svijeta automobila" maxlength="100" required>
+                        </div>
+                        <div id="category-message" class="mt-3 small"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Odustani</button>
+                        <button type="submit" class="btn btn-burgundy btn-sm"id="save-category-button">Spremi kategoriju</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    <img src="../../img/GRGxFML_logo_light.png" alt="GRGxFAM">
+                    <p>Driven by passion.<br>Connected by cars.</p>
+                </div>
+
+                <div class="footer-navigation">
+                    <div class="footer-column">
+                        <span class="footer-label">ISTRAŽI</span>
+                        <a href="#meet">Meet</a>
+                        <a href="#locations">Lokacije</a>
+                        <a href="news.html">Novosti</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">INFORMACIJE</span>
+                        <a href="o_projektu.html">O projektu</a>
+                        <a href="#">Kontakt</a>
+                        <a href="#">Privatnost</a>
+                        <a href="#">Uvjeti korištenja</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">ZAPRATI NAS</span>
+                        <a href="#">Instagram ↗</a>
+                        <a href="#">Facebook ↗</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 GRGxFAM</span>
+                <span>Built on passion. Driven by Familia.</span>
+                <a href="#">NATRAG NA VRH ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin/categories.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+# API i ASGI poslužitelj
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+
+# Baza, konfiguracija i periodički zadaci
+mysql-connector-python>=8.3,<27
+python-dotenv>=1.0,<2
+APScheduler>=3.10,<4
+
+# Obrada datoteka, autentikacija i validacija
+Pillow>=10,<14
+python-multipart>=0.0.9
+email-validator>=2.1
+pwdlib[argon2,bcrypt]>=0.2,<1
+nh3>=0.2,<1
+jsonschema>=4.21,<5

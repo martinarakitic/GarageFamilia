@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Martina Rakitić">
+    <meta name="keywords" content="GRGxFAM">
+    <meta name="description" content="Aplikacija za car meetove na Balkanu">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uređivanje meeta | GRGxFAM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css.css">
+    <link rel="stylesheet" href="../admin.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+</head>
+
+
+<body data-page-roles="administrator,urednik">
+        <nav class="navbar navbar-expand-xl navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../../img/GRGxFML_logo_dark.png" alt="GRGxFAM" width="250">
+            </a>
+
+            <div class="navbar-mobile-menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Otvori navigaciju">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../meet.html">MEET</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../news.html">NOVOSTI</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../o_projektu.html">O GRGxFAM</a>
+                        </li>
+                        <li class="nav-item dropdown" data-roles="urednik,administrator" hidden>
+                            <a class="nav-link dropdown-toggle" href="#" id="managementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">UPRAVLJANJE</a>
+                            <ul class="dropdown-menu" aria-labelledby="managementDropdown">
+                                <li data-roles="administrator" hidden><a class="dropdown-item" href="meet_admin.html">Meetovima</a></li>
+                                <li>
+                                    <a class="dropdown-item" href="news.html">Novostima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="users.html">Korisnicima</a>
+                                </li>
+                                <li data-roles="administrator" hidden>
+                                    <a class="dropdown-item" href="categories.html">Kategorijama</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item" data-auth="user" hidden>
+                            <a class="nav-link" href="../profile.html">MOJ PROFIL</a>
+                        </li>
+                    </ul>
+                    <a href="../login.html" class="user-icon" aria-label="Prijava" title="Prijava" data-auth="guest" hidden>
+                        <i class="bi bi-person-fill"></i>
+                    </a>
+                    <button type="button" class="user-icon" aria-label="Odjava" title="Odjava" data-auth="user" id="logout-button" hidden>
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="editor-container">
+        <form id="meet-editor-form" novalidate>
+            <section class="editor-panel">
+                <h2 class="section-heading"><i class="bi bi-card-text me-2"></i>Osnovni podaci</h2>
+                <div class="mb-4">
+                    <label for="meet-name" class="form-label">Naziv meeta <span class="required-mark">*</span></label>
+                    <input type="text" class="form-control" id="meet-name" name="naziv" minlength="3" maxlength="150" placeholder="Unesite naziv meeta" required>
+                </div>
+                <div class="mb-4">
+                    <label for="meet-description" class="form-label">Opis meeta <span class="required-mark">*</span></label>
+                    <textarea class="form-control" id="meet-description" name="opis" maxlength="10000" placeholder="Opišite meet, program, aktivnosti i ostale važne informacije..." required></textarea>
+                    <div class="form-text">Opišite što sudionici mogu očekivati na meetu.</div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="meet-capacity" class="form-label">Maksimalan broj vozila<span class="required-mark">*</span></label>
+                        <input type="number" class="form-control" id="meet-capacity" name="max_vozila" min="1" max="65535" step="1" placeholder="Npr. 150" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="meet-status" class="form-label">Status meeta <span class="required-mark">*</span></label>
+                        <select class="form-select" id="meet-status" name="status" required>
+                            <option value="" selected disabled>Odaberite status</option>
+                            <option value="nacrt">Nacrt</option>
+                            <option value="objavljen">Objavljen</option>
+                            <option value="arhiviran">Arhiviran</option>
+                            <option value="otkazan">Otkazan</option>
+                            <option value="zavrsen">Završen</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+            <section class="editor-panel">
+                <h2 class="section-heading">
+                    <i class="bi bi-calendar-event me-2"></i>Datum i vrijeme</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label for="meet-start" class="form-label">Početak meeta <span class="required-mark">*</span></label>
+                        <input type="datetime-local" class="form-control" id="meet-start" name="pocetak" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="meet-end" class="form-label">Završetak meeta <span class="required-mark">*</span></label>
+                        <input type="datetime-local" class="form-control" id="meet-end" name="kraj" required>
+                        <div class="form-text">
+                            <p>Završetak mora biti nakon početka meeta.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="editor-panel">
+                <h2 class="section-heading"><i class="bi bi-geo-alt me-2"></i>Lokacija meeta</h2>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label for="meet-country" class="form-label">Država <span class="required-mark">*</span></label>
+                        <select class="form-select" id="meet-country" name="drzava_id" required>
+                            <option value="" selected disabled>Odaberite državu</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="meet-city" class="form-label">Grad <span class="required-mark">*</span></label>
+                        <input type="text" class="form-control" id="meet-city" name="mjesto" maxlength="100" placeholder="Npr. Zagreb" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="meet-address" class="form-label">Adresa / lokacija<span class="required-mark">*</span></label>
+                        <div class="location-search">
+                            <input type="text" class="form-control" id="meet-address" name="adresa" maxlength="200" placeholder="Npr. Zagrebački velesajam, Avenija Dubrovnik 15" required>
+                            <button type="button" class="btn btn-location" id="find-location">
+                                <i class="bi bi-search me-2"></i>Pronađi na karti
+                            </button>
+                        </div>
+                        <div class="form-text">
+                            <p>Unesite adresu ili naziv lokacije na kojoj će se održati meet.</p>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="form-label mb-3">Odabir lokacije na karti<span class="required-mark">*</span></h3>
+                <div id="meet-map" aria-label="Karta za odabir lokacije meeta"></div>
+                <div class="map-instructions">
+                    <i class="bi bi-info-circle"></i>
+                    <div>
+                        <p>Unesite grad i adresu, zatim odaberite<strong>Pronađi na karti</strong>. Možete i kliknuti izravno na kartu kako biste postavili oznaku na željenu lokaciju. Oznaku možete pomicati kako biste precizirali mjesto održavanja.</p>
+                    </div>
+                </div>
+                <div id="location-message" class="location-message" aria-live="polite">
+                    <p>Lokacija još nije odabrana.</p>
+                </div>
+            <!-- Koordinate se popunjavaju automatski -->
+                <input type="hidden" id="meet-latitude" name="latitude">
+                <input type="hidden" id="meet-longitude" name="longitude">
+            </section>
+            <div id="meet-form-message" class="form-message" role="alert" aria-live="polite"></div>
+            <div class="editor-actions">
+                <a href="meet_admin.html" class="btn btn-outline-secondary">Odustani</a>
+                <button type="submit" class="btn btn-burgundy" id="save-meet-button"><i class="bi bi-check-lg me-2"></i>Spremi meet</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    <img src="../../img/GRGxFML_logo_light.png" alt="GRGxFAM">
+                    <p>Driven by passion.<br>Connected by cars.</p>
+                </div>
+
+                <div class="footer-navigation">
+                    <div class="footer-column">
+                        <span class="footer-label">ISTRAŽI</span>
+                        <a href="#meet">Meet</a>
+                        <a href="#locations">Lokacije</a>
+                        <a href="news.html">Novosti</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">INFORMACIJE</span>
+                        <a href="o_projektu.html">O projektu</a>
+                        <a href="#">Kontakt</a>
+                        <a href="#">Privatnost</a>
+                        <a href="#">Uvjeti korištenja</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-label">ZAPRATI NAS</span>
+                        <a href="#">Instagram ↗</a>
+                        <a href="#">Facebook ↗</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 GRGxFAM</span>
+                <span>Built on passion. Driven by Familia.</span>
+                <a href="#">NATRAG NA VRH ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@8/tinymce.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/auth.js"></script> 
+    <script src="../js/admin/meet_editor.js"></script>
+</body>
+</html>
